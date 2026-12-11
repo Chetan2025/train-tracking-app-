@@ -1,5 +1,31 @@
 # Virtual Environment
 venv/
-
-# Environment Variables
 .env
+
+# Python
+__pycache__/
+*.pyc
+
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+
+# Android Build Files
+build/
+app/build/
+**/build/
+
+# Local Files
+local.properties
+
+# Misc
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Reports
+reports/
