@@ -34,8 +34,10 @@ def live_location(train_body: schemas.QuerySchema):
 
     result_json = json.loads(response_data.decode("utf-8"))
 
+    # split result_json
     body = result_json.get("body", {})
     status = result_json.get("status", {})
+
 
     if status.get("result") != "success":
         error_message = status.get("message", {}).get(

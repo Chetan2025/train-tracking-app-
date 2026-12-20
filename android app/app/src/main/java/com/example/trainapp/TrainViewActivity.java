@@ -223,7 +223,7 @@ public class TrainViewActivity extends AppCompatActivity {
 
             scheduledTime.setText("Scheduled: Arr " + value(station.arrivalTime, "--")
                     + "  •  Dep " + value(station.departureTime, "--"));
-            platform.setText(station.expected_platform == null
+            platform.setText(value(station.expected_platform, "-").equals("-")
                     ? "Platform: --"
                     : "Platform: " + station.expected_platform);
 

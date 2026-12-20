@@ -27,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
 
     TextInputEditText etTrainNumber, etTrainName;
     View btnSearch;
+    View progressLoading;
 
     APIService apiService;
 
@@ -43,12 +44,17 @@ public class MainActivity extends AppCompatActivity {
         etTrainNumber = findViewById(R.id.etTrainNumber);
         etTrainName = findViewById(R.id.etTrainName);
         btnSearch = findViewById(R.id.btnSearch);
+        progressLoading = findViewById(R.id.progressLoading);
         View cardLiveStatus = findViewById(R.id.cardLiveStatus);
         View themeToggle = findViewById(R.id.btnThemeToggle);
+        View profileButton = findViewById(R.id.btnProfile);
         TextView themeToggleIcon = findViewById(R.id.tvThemeToggleIcon);
         updateThemeIcon(themeToggleIcon, darkMode);
 
         apiService = RetrofitClient.getClient().create(APIService.class);
+
+        profileButton.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, ProfileActivity.class)));
 
         themeToggle.setOnClickListener(v -> {
             boolean enableDarkMode = !getSharedPreferences(THEME_PREFERENCES, MODE_PRIVATE)
@@ -115,6 +121,7 @@ public class MainActivity extends AppCompatActivity {
     private void getTrainStatus(String trainNo) {
 
         TrainReq request = new TrainReq(trainNo);
+        progressLoading.setVisibility(View.VISIBLE);
 
         apiService.getTrainStatus(request).enqueue(new Callback<TrainResp>() {
 
@@ -123,6 +130,7 @@ public class MainActivity extends AppCompatActivity {
                     Call<TrainResp> call,
                     Response<TrainResp> response
             ) {
+                progressLoading.setVisibility(View.GONE);
 
                 if (response.isSuccessful() && response.body() != null) {
 
@@ -180,6 +188,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<TrainResp> call, Throwable t) {
+                progressLoading.setVisibility(View.GONE);
 
                 Log.e("TRAIN_API", "API Failed: " + t.getMessage());
 

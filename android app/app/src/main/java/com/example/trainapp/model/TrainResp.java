@@ -22,7 +22,7 @@ public class TrainResp {
         public String arrivalTime;
         public String departureTime;
         public String routeNumber;
-        public Integer haltTime;
+        public String haltTime;
         public String distance;
         public String dayCount;
         public String stnSerialNumber;
@@ -32,6 +32,6 @@ public class TrainResp {
         public String actual_departure_date;
         public String actual_arrival_time;
         public String actual_departure_time;
-        public Integer expected_platform;
+        public String expected_platform;
     }
 }
